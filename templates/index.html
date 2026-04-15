@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartHealth AI | Disease Detector</title>
+    <style>
+        :root {
+            --primary: #e63946;
+            --secondary: #457b9d;
+            --bg: #f1faee;
+            --dark: #1d3557;
+        }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: var(--bg); 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh;
+        }
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); 
+            max-width: 500px; 
+            width: 90%; 
+            text-align: center;
+            border-top: 8px solid var(--primary);
+        }
+        h2 { color: var(--dark); margin-bottom: 10px; font-size: 1.8rem; }
+        p.subtitle { color: #666; margin-bottom: 30px; font-size: 0.9rem; }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        .upload-area:hover { border-color: var(--primary); }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+
+        button { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer; 
+            border-radius: 8px; 
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(230, 57, 70, 0.2);
+        }
+        button:hover { background: #d62828; transform: translateY(-2px); }
+
+        .result-box { 
+            margin-top: 30px; 
+            padding: 20px; 
+            border-radius: 10px; 
+            background: #f8f9fa;
+            border: 1px solid #eee;
+        }
+        .status-positive { color: #2a9d8f; font-weight: bold; font-size: 1.2rem; }
+        .status-negative { color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>❤️ HeartHealth AI</h2>
+        <p class="subtitle">Advanced Cardiovascular Disease Detection System</p>
+        
+        <form action="/predict" method="post" enctype="multipart/form-data">
+            <div class="upload-area">
+                <label for="model_type">Select Analysis Model:</label>
+                <select name="model_type">
+                    <option value="knn">K-Nearest Neighbors (Tuned)</option>
+                    <option value="dt">Decision Tree Classifier</option>
+                    <option value="nb">Naive Bayes Engine</option>
+                </select>
+
+                <label for="image">Upload Scan Image:</label>
+                <input type="file" name="image" accept="image/*" required>
+            </div>
+            
+            <button type="submit">Start Diagnostic Analysis</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result-box">
+                <div class="{% if 'NORMAL' in prediction_text %}status-positive{% else %}status-negative{% endif %}">
+                    {{ prediction_text }}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
